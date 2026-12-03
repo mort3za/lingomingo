@@ -87,7 +87,11 @@ const round = 'grid size-8 place-items-center rounded-full bg-fg/10 text-fg hove
             >
               {{ translation }}
             </div>
-            <div v-else-if="s.translationError.value" class="text-sm text-red-300" :dir="uiDir()">
+            <div
+              v-else-if="s.translationError.value"
+              class="text-sm text-red-300 select-text"
+              :dir="uiDir()"
+            >
               {{ s.translationError.value }}
             </div>
             <div v-else class="text-sm text-neutral-500" :dir="uiDir()">
