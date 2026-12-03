@@ -12,7 +12,7 @@ import {
   patchSettings,
 } from '@/shared/storage'
 import { makeBackup, parseBackup, restoreSettings } from '@/shared/sync'
-import { saveNow, useSettings } from './settings'
+import { GROUP, saveNow, useSettings } from './settings'
 
 const { settings } = useSettings()
 
@@ -75,8 +75,8 @@ const hint = 'text-xs text-neutral-500'
 </script>
 
 <template>
-  <div class="space-y-5">
-    <div class="space-y-2">
+  <div class="space-y-4">
+    <div class="space-y-2" :class="GROUP">
       <h3 class="text-sm font-medium">{{ t('sync.backup') }}</h3>
       <p :class="hint">{{ t('sync.backupHint') }}</p>
       <div class="flex flex-wrap items-center gap-2">
@@ -99,7 +99,7 @@ const hint = 'text-xs text-neutral-500'
       </div>
     </div>
 
-    <div class="space-y-2">
+    <div class="space-y-2" :class="GROUP">
       <h3 class="text-sm font-medium">{{ t('sync.settings') }}</h3>
       <p :class="hint">{{ t('sync.settingsHint') }}</p>
       <label class="flex cursor-pointer items-start gap-2">
@@ -111,7 +111,7 @@ const hint = 'text-xs text-neutral-500'
       </label>
     </div>
 
-    <div v-if="GOOGLE_CLIENT_ID" class="space-y-2">
+    <div v-if="GOOGLE_CLIENT_ID" class="space-y-2" :class="GROUP">
       <h3 class="text-sm font-medium">{{ t('sync.drive') }}</h3>
       <p :class="hint">{{ t('sync.driveHint') }}</p>
       <div class="flex flex-wrap items-center gap-2">

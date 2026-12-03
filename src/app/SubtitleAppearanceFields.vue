@@ -4,7 +4,7 @@ import { formatNumber, t } from '@/shared/i18n'
 import { DEFAULT_SETTINGS } from '@/shared/types'
 import FontField from './FontField.vue'
 import SubtitlePreview from './SubtitlePreview.vue'
-import { LABEL, useSettings } from './settings'
+import { GROUP, LABEL, useSettings } from './settings'
 
 const { settings } = useSettings()
 
@@ -51,7 +51,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="root" class="space-y-3 border-t border-fg/10 pt-4" @input="showPreview">
+  <div ref="root" class="space-y-3" :class="GROUP" @input="showPreview">
     <div class="flex items-center justify-between gap-3">
       <h3 class="text-sm font-medium">{{ t('look.title') }}</h3>
       <!-- Hidden, not removed, with the default look: the heading does not move. -->

@@ -8,7 +8,7 @@ import SubtitleAppearanceFields from '../SubtitleAppearanceFields.vue'
 import SyncFields from '../SyncFields.vue'
 import VocabLevelField from '../VocabLevelField.vue'
 import VoiceFields from '../VoiceFields.vue'
-import { useSettings } from '../settings'
+import { GROUP, useSettings } from '../settings'
 
 const { settings, saved } = useSettings()
 
@@ -114,7 +114,7 @@ const check = 'flex items-center gap-2 text-sm'
         <h2 class="text-lg font-medium">{{ t('settings.subtitles') }}</h2>
         <p :class="hint">{{ t('settings.subtitlesHint') }}</p>
       </div>
-      <div class="space-y-2">
+      <div class="space-y-2" :class="GROUP">
         <label :class="check">
           <input v-model="settings.autoPause" type="checkbox" />
           {{ t('settings.autoPause') }}
