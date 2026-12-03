@@ -528,8 +528,10 @@ const link = 'underline hover:text-fg'
           <li>
             <T k="ai.llamaStep2">
               <template #cmd>
+                <!-- An old llama-server stops first: two copies of the model use up the memory
+                  and then give "Compute error.". Thinking off: else Gemma 4 thinks for minutes. -->
                 <CopyCode
-                  text="llama-server -hf ggml-org/gemma-4-26B-A4B-it-GGUF:Q4_0 --alias gemma4 --port 8818"
+                  text="pkill -x llama-server && sleep 2; llama-server -hf ggml-org/gemma-4-26B-A4B-it-GGUF:Q4_0 --alias gemma4 --port 8818 -c 8192 -np 1 --reasoning off"
                 />
               </template>
             </T>
