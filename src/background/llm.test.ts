@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
-import { parseWordAnswer } from './llm'
+import { DEFAULT_SETTINGS } from '@/shared/types'
+import { parseWordAnswer, translateLines } from './llm'
 
 test('parseWordAnswer reads the translations and the expression', () => {
   const answer =
@@ -71,4 +72,23 @@ test('parseWordAnswer: a headword for a word that is not a noun gives null', () 
 
 test('parseWordAnswer: no translations is an error', () => {
   expect(() => parseWordAnswer('{"phrase":null}', 'Haus')).toThrow('Bad answer from model.')
+})
+
+test('translateLines: an error event in the stream is the error', async () => {
+  // llama-server sends an error during a stream as an event, with status 200.
+  const real = globalThis.fetch
+  let calls = 0
+  globalThis.fetch = (async () => {
+    calls++
+    return new Response('data: {"error":{"code":500,"message":"Compute error."}}\n\n')
+  }) as unknown as typeof fetch
+  try {
+    const settings = { ...DEFAULT_SETTINGS, provider: 'local', localModel: 'gemma4' } as const
+    await expect(translateLines(settings, ['a', 'b'], 'fa', 'en')).rejects.toThrow(
+      'Local model: Compute error.',
+    )
+    expect(calls).toBe(1)
+  } finally {
+    globalThis.fetch = real
+  }
 })

@@ -83,6 +83,7 @@ async function request(
     if (!res.ok) throw new Error(`Claude API ${res.status}: ${errorMessage(await res.text())}`)
     if (call.onText) {
       return readStream(
+        'Claude API',
         res,
         (d: { type?: string; delta?: { text?: string } }) =>
           d.type === 'content_block_delta' ? d.delta?.text : undefined,
@@ -266,6 +267,7 @@ async function chat(
   if (!res.ok) throw new Error(`${label} ${res.status}: ${errorMessage(await res.text())}`)
   if (call.onText) {
     return readStream(
+      label,
       res,
       (d: { choices?: { delta?: { content?: string } }[] }) => d.choices?.[0]?.delta?.content,
       call.onText,
@@ -275,8 +277,12 @@ async function chat(
   return data.choices[0]?.message.content ?? ''
 }
 
-/** Read a server-sent-events answer. `piece` gets the text out of each event. */
+/**
+ * Read a server-sent-events answer. `piece` gets the text out of each event. An error event
+ * (status 200, sent during the stream, like llama-server's "Compute error.") throws.
+ */
 async function readStream<T>(
+  label: string,
   res: Response,
   piece: (data: T) => string | undefined,
   onText: (text: string) => void,
@@ -292,7 +298,9 @@ async function readStream<T>(
     for (const line of lines) {
       const data = line.startsWith('data:') ? line.slice(5).trim() : ''
       if (!data || data === '[DONE]') continue
-      const p = piece(JSON.parse(data) as T)
+      const event = JSON.parse(data) as T & { error?: unknown }
+      if (event.error) throw new Error(`${label}: ${errorMessage(data)}`)
+      const p = piece(event)
       if (!p) continue
       text += p
       onText(text)
