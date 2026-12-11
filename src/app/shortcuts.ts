@@ -22,8 +22,8 @@ export const SHORTCUTS: ShortcutGroup[] = [
     title: 'sc.general',
     items: [
       { keys: [['?']], label: 'sc.showShortcuts' },
-      { keys: [['G', 'M']], label: 'sc.goMedia' },
       { keys: [['G', 'R']], label: 'sc.goReview' },
+      { keys: [['G', 'M']], label: 'sc.goMedia' },
       { keys: [['G', 'S']], label: 'sc.goSaved' },
       { keys: [['G', ',']], label: 'sc.goSettings' },
     ],

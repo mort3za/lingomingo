@@ -78,7 +78,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown, true))
             <path v-for="d in menuIcon" :key="d" :d="d" />
           </svg>
         </button>
-        <RouterLink to="/media" class="flex items-center gap-2 px-1">
+        <RouterLink to="/review" class="flex items-center gap-2 px-1">
           <img src="/icons/icon.svg" alt="" class="size-6" />
           <span class="font-semibold">LingoMingo</span>
         </RouterLink>
@@ -98,7 +98,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown, true))
           : 'invisible -translate-x-full md:visible rtl:translate-x-full md:rtl:translate-x-0'
       "
     >
-      <RouterLink to="/media" class="mb-3 flex items-center gap-2 px-3 py-2">
+      <RouterLink to="/review" class="mb-3 flex items-center gap-2 px-3 py-2">
         <img src="/icons/icon.svg" alt="" class="size-7" />
         <span class="text-lg font-semibold">LingoMingo</span>
       </RouterLink>

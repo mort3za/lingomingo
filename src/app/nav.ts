@@ -10,17 +10,17 @@ interface NavLink {
 
 export const mainLinks: NavLink[] = [
   {
+    to: '/review',
+    label: 'nav.review',
+    icon: ['M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8', 'M3 3v5h5'],
+  },
+  {
     to: '/media',
     label: 'nav.media',
     icon: [
       'M4 7h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z',
       'm17 2-5 5-5-5',
     ],
-  },
-  {
-    to: '/review',
-    label: 'nav.review',
-    icon: ['M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8', 'M3 3v5h5'],
   },
   {
     to: '/saved-items',

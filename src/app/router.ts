@@ -4,7 +4,7 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 export const router = createRouter({
   history: createWebHashHistory(),
   routes: [
-    { path: '/', redirect: '/media' },
+    { path: '/', redirect: '/review' },
     { path: '/media', component: () => import('./pages/MediaPage.vue') },
     { path: '/review', component: () => import('./pages/ReviewPage.vue') },
     { path: '/saved-items', component: () => import('./pages/SavedItemsPage.vue') },
