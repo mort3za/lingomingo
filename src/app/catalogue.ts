@@ -4634,6 +4634,38 @@ export async function fetchChannelVideos(channel: Channel): Promise<CatalogueVid
   return [...all, ...long.filter((v) => !seen.has(v.videoId))]
 }
 
+const FEED_TTL = 30 * 60_000
+const FEED_KEEP = 7 * 24 * 3600_000
+interface CachedFeed {
+  at: number
+  videos: CatalogueVideo[]
+}
+
+/** Cached feeds of these channels, in one storage read. `fresh`: no need to load them again. */
+export async function cachedFeeds(
+  ids: string[],
+): Promise<Record<string, { videos: CatalogueVideo[]; fresh: boolean }>> {
+  const all = await chrome.storage.local.get(ids.map((id) => `feed:${id}`))
+  const out: Record<string, { videos: CatalogueVideo[]; fresh: boolean }> = {}
+  const old: string[] = []
+  for (const id of ids) {
+    const c = all[`feed:${id}`] as CachedFeed | undefined
+    if (!c) continue
+    const age = Date.now() - c.at
+    if (age > FEED_KEEP) old.push(`feed:${id}`)
+    else out[id] = { videos: c.videos, fresh: age < FEED_TTL }
+  }
+  if (old.length) void chrome.storage.local.remove(old)
+  return out
+}
+
+/** Like `fetchChannelVideos`, and saves the result for `cachedFeeds`. */
+export async function refreshChannelVideos(channel: Channel): Promise<CatalogueVideo[]> {
+  const videos = await fetchChannelVideos(channel)
+  void chrome.storage.local.set({ [`feed:${channel.id}`]: { at: Date.now(), videos } })
+  return videos
+}
+
 async function readFeed(channel: Channel, query: string): Promise<CatalogueVideo[]> {
   const res = await fetch(`https://www.youtube.com/feeds/videos.xml?${query}`)
   if (!res.ok) throw new Error(`${channel.name}: HTTP ${res.status}`)

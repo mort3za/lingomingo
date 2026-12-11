@@ -16,9 +16,10 @@ import { ignoreKey } from '../shortcuts'
 import {
   CHANNELS,
   cachedChannelPhotos,
+  cachedFeeds,
   channelPhoto,
-  fetchChannelVideos,
   findChannel,
+  refreshChannelVideos,
   videoTracks,
   type CatalogueVideo,
   type Channel,
@@ -153,50 +154,113 @@ onBeforeUnmount(() => {
 })
 
 // A new study language loads the videos of all its channels. An added channel loads only its
-// own videos, and a removed channel takes its videos away.
+// own videos, and a removed channel takes its videos away. Cached feeds show at once. The rest
+// load 4 at a time, pinned channels first. The list shows after the first FIRST_STAGE channels.
+const FIRST_STAGE = 6
+const WORKERS = 4
 let loadedLang = ''
 const loaded = new Set<string>()
+let feedQueue: Channel[] = []
+let workers = 0
+let settled = 0
+let stageSize = 0
+function setVideos(id: string, list: CatalogueVideo[]) {
+  videos.value = [...videos.value.filter((v) => v.channelId !== id), ...list]
+}
+function done(id: string) {
+  pending.value = new Set([...pending.value].filter((p) => p !== id))
+  if (loadingAll.value && ++settled >= stageSize) loadingAll.value = false
+}
+async function work(lang: string) {
+  workers++
+  while (feedQueue.length && lang === loadedLang) {
+    const c = feedQueue.shift()!
+    try {
+      const list = await refreshChannelVideos(c)
+      if (lang !== loadedLang || !loaded.has(c.id)) continue // changed or removed while loading
+      setVideos(c.id, list)
+      errors.value = Object.fromEntries(Object.entries(errors.value).filter(([id]) => id !== c.id))
+    } catch (e) {
+      if (lang === loadedLang && loaded.has(c.id))
+        errors.value = { ...errors.value, [c.id]: String(e) }
+    } finally {
+      if (lang === loadedLang) done(c.id)
+    }
+  }
+  workers--
+}
+/** A channel the user picks loads next. */
+function bump(id: string) {
+  const i = feedQueue.findIndex((c) => c.id === id)
+  if (i > 0) feedQueue.unshift(...feedQueue.splice(i, 1))
+}
 watch(channels, async (list) => {
   const lang = studyLang.value
   if (lang !== loadedLang) {
     loadedLang = lang
     loaded.clear()
+    feedQueue = []
+    settled = 0
+    stageSize = 0
     channelId.value = ''
     videos.value = []
     errors.value = {}
+    pending.value = new Set()
     loadingAll.value = true
   }
   const ids = new Set(list.map((c) => c.id))
   for (const id of loaded) if (!ids.has(id)) loaded.delete(id)
+  feedQueue = feedQueue.filter((c) => ids.has(c.id))
   videos.value = videos.value.filter((v) => ids.has(v.channelId))
   errors.value = Object.fromEntries(Object.entries(errors.value).filter(([id]) => ids.has(id)))
   if (channelId.value && !ids.has(channelId.value)) channelId.value = ''
 
-  const todo = list.filter((c) => !loaded.has(c.id))
+  // Pinned channels first. Sort is stable.
+  const todo = list
+    .filter((c) => !loaded.has(c.id))
+    .sort((a, b) => Number(pinned.value.includes(b.id)) - Number(pinned.value.includes(a.id)))
   todo.forEach((c) => loaded.add(c.id))
-  pending.value = new Set([...pending.value, ...todo.map((c) => c.id)])
-  const results = await Promise.allSettled(todo.map(fetchChannelVideos))
-  if (lang !== loadedLang) return // the language changed while these loaded
-  results.forEach((r, i) => {
-    const id = todo[i]!.id
-    if (!loaded.has(id)) return // removed while it loaded
-    if (r.status === 'fulfilled') videos.value = [...videos.value, ...r.value]
-    else errors.value = { ...errors.value, [id]: String(r.reason) }
-  })
-  pending.value = new Set([...pending.value].filter((id) => !todo.some((c) => c.id === id)))
-  if (!pending.value.size) loadingAll.value = false
+  if (loadingAll.value) stageSize = Math.min(FIRST_STAGE, loaded.size)
+  const cached = await cachedFeeds(todo.map((c) => c.id))
+  if (lang !== loadedLang) return
+  const fetchList: Channel[] = []
+  for (const c of todo) {
+    if (!loaded.has(c.id)) continue // removed while the cache loaded
+    const hit = cached[c.id]
+    if (hit) videos.value = [...videos.value, ...hit.videos]
+    if (hit?.fresh) {
+      if (loadingAll.value && ++settled >= stageSize) loadingAll.value = false
+    } else {
+      fetchList.push(c)
+      pending.value.add(c.id)
+    }
+  }
+  pending.value = new Set(pending.value)
+  // Cached channels count as loaded, so the list can show without a request.
+  if (loadingAll.value && settled >= stageSize) loadingAll.value = false
+  feedQueue.push(...fetchList)
+  while (workers < WORKERS && feedQueue.length) void work(lang)
 })
 // One channel shows its own loading state. All channels show it only on the first load.
 const loading = computed(() =>
-  channelId.value ? pending.value.has(channelId.value) : loadingAll.value,
+  channelId.value
+    ? pending.value.has(channelId.value) &&
+      !videos.value.some((v) => v.channelId === channelId.value)
+    : loadingAll.value,
 )
 
 const visible = computed(() => videos.value.filter((v) => !hideShorts.value || !v.isShort))
 function pickChannel(id: string) {
+  bump(id)
   channelId.value = id
   window.scrollTo({ top: 0 })
 }
-const countOf = (id: string) => visible.value.filter((v) => v.channelId === id).length
+const counts = computed(() => {
+  const out: Record<string, number> = {}
+  for (const v of visible.value) out[v.channelId] = (out[v.channelId] ?? 0) + 1
+  return out
+})
+const countOf = (id: string) => counts.value[id] ?? 0
 const channelName = computed(
   () => channels.value.find((c) => c.id === channelId.value)?.name ?? t('media.allChannels'),
 )
@@ -217,16 +281,38 @@ const limit = ref(PAGE)
 const page = computed(() => shown.value.slice(0, limit.value))
 watch(shown, () => (limit.value = PAGE))
 
-/** `v-visible="fn"` calls fn each time the element comes into view. */
-const observers = new WeakMap<Element, IntersectionObserver>()
-const vVisible: Directive<HTMLElement, () => void> = {
-  mounted(el, { value }) {
-    const io = new IntersectionObserver(([e]) => e?.isIntersecting && value())
-    io.observe(el)
-    observers.set(el, io)
+/**
+ * `v-near`, `v-dwell`: each calls fn each time the element comes into view. `margin` widens the view
+ * (the root margin). `dwell`: ms the element must stay in view first, so fast scrolling
+ * does not trigger it.
+ */
+const watchers = new WeakMap<Element, { io: IntersectionObserver; timer?: number }>()
+const visibleWhen = (margin: string, dwell = 0): Directive<HTMLElement, () => void> => ({
+  mounted(el, binding) {
+    const w: { io: IntersectionObserver; timer?: number } = {
+      io: new IntersectionObserver(
+        ([e]) => {
+          clearTimeout(w.timer)
+          if (!e?.isIntersecting) return
+          if (dwell) w.timer = window.setTimeout(() => binding.value(), dwell)
+          else binding.value()
+        },
+        { rootMargin: margin },
+      ),
+    }
+    w.io.observe(el)
+    watchers.set(el, w)
   },
-  unmounted: (el) => observers.get(el)?.disconnect(),
-}
+  unmounted(el) {
+    const w = watchers.get(el)
+    clearTimeout(w?.timer)
+    w?.io.disconnect()
+  },
+})
+/** Photos and more videos load up to one screen height before they show. */
+const vNear = visibleWhen('100% 0px')
+/** Subtitle tracks load only for videos that stay in view. */
+const vDwell = visibleWhen('0px', 400)
 
 // Channel photos load when their row comes into view. On error the row keeps its letter.
 const photos = ref<Record<string, string>>({})
@@ -431,7 +517,7 @@ const row = 'flex w-full items-center gap-3 rounded px-2 py-2 text-start text-sm
           :key="c.id"
           class="group relative"
           :class="row + (channelId === c.id ? 'bg-panel' : '')"
-          v-visible="() => loadPhoto(c.id)"
+          v-near="() => loadPhoto(c.id)"
         >
           <!-- Covers the whole row, so a click anywhere but the pin picks the channel. -->
           <button
@@ -564,8 +650,8 @@ const row = 'flex w-full items-center gap-3 rounded px-2 py-2 text-start text-sm
         :key="v.videoId"
         :href="watchUrl(v)"
         target="_blank"
-        class="flex flex-col gap-2 rounded p-1 hover:bg-fg/5 sm:flex-row sm:gap-5"
-        v-visible="() => loadTracks(v.videoId)"
+        class="flex flex-col gap-2 rounded p-1 [contain-intrinsic-size:auto_9rem] [content-visibility:auto] hover:bg-fg/5 sm:flex-row sm:gap-5"
+        v-dwell="() => loadTracks(v.videoId)"
       >
         <img
           :src="thumbUrl(v)"
@@ -601,7 +687,7 @@ const row = 'flex w-full items-center gap-3 rounded px-2 py-2 text-start text-sm
           </div>
         </div>
       </a>
-      <div v-if="shown.length > limit" v-visible="() => (limit += PAGE)" class="h-px" />
+      <div v-if="shown.length > limit" v-near="() => (limit += PAGE)" class="h-px" />
     </section>
   </div>
 </template>
