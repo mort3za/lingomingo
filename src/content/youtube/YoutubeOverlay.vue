@@ -122,6 +122,11 @@ const docked = ref(false)
 const { host: popupHost, root: popupRoot } = shadowHost()
 popupHost.style.cssText = 'position:fixed;top:0;left:0;z-index:2300;'
 document.documentElement.append(popupHost)
+// Outside fullscreen, every popup shows in `popupHost`: it is above the page, so the page below
+// the player (title, buttons) does not cover a popup that is taller than the player. In
+// fullscreen only the player is visible, so a popup for a word in the bar stays in it.
+const fullscreen = ref(!!document.fullscreenElement)
+const onFullscreen = () => (fullscreen.value = !!document.fullscreenElement)
 // The list moved or closed: a popup for one of its words must not stay alone on the page.
 watch([docked, s.showPanel], () => (selected.value = null))
 // Out of fullscreen, make the row only as high as the narrower video needs.
@@ -290,6 +295,7 @@ onMounted(() => {
   window.addEventListener('keydown', onKeydown, true)
   window.addEventListener('pointerdown', onPointerDown, true)
   document.addEventListener('fullscreenchange', placeDock)
+  document.addEventListener('fullscreenchange', onFullscreen)
   placeDock()
   dockTimer = window.setInterval(placeDock, 500)
 })
@@ -298,6 +304,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown, true)
   window.removeEventListener('pointerdown', onPointerDown, true)
   document.removeEventListener('fullscreenchange', placeDock)
+  document.removeEventListener('fullscreenchange', onFullscreen)
   clearInterval(dockTimer)
   dockHost.remove()
   popupHost.remove()
@@ -338,7 +345,7 @@ onBeforeUnmount(() => {
         @mark="markLearning"
       />
     </Teleport>
-    <Teleport :to="popupRoot" :disabled="!selected?.inDock">
+    <Teleport :to="popupRoot" :disabled="fullscreen && !selected?.inDock">
       <WordPopup
         v-if="selected"
         ref="popup"

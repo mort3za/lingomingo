@@ -346,10 +346,16 @@ const stages: { stage: Stage; label: Key; key: string; icon: string }[] = [
         </svg>
       </button>
     </div>
-    <div v-if="examplesError" class="border-t border-fg/10 px-4 py-3 text-xs text-red-300">
+    <div
+      v-if="examplesError && examplesError !== error"
+      class="border-t border-fg/10 px-4 py-3 text-xs text-red-300"
+    >
       {{ examplesError }}
     </div>
-    <div v-else-if="examplesLoading || examples.length" class="border-t border-fg/10 px-4 py-3">
+    <div
+      v-else-if="!examplesError && (examplesLoading || examples.length)"
+      class="border-t border-fg/10 px-4 py-3"
+    >
       <div class="text-[10px] font-medium tracking-wide text-fg/40 uppercase">
         {{ t('yt.examples') }}
       </div>
