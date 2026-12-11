@@ -11,8 +11,14 @@
 set -euo pipefail
 
 if ! command -v llama-server >/dev/null; then
-  echo "llama-server is not installed. Install llama.cpp: brew install llama.cpp" >&2
-  echo "(other systems: https://github.com/ggml-org/llama.cpp#quick-start)" >&2
+  cat >&2 <<'EOF'
+llama-server is not installed. Install llama.cpp:
+  macOS:    brew install llama.cpp
+  Linux:    brew install llama.cpp   (or your package manager, or a release build)
+  Windows:  winget install llama.cpp
+Other options: https://github.com/ggml-org/llama.cpp#quick-start
+Then open a new terminal so llama-server is on PATH.
+EOF
   exit 1
 fi
 
