@@ -110,7 +110,7 @@ export default {
   'setup.vocabHint': 'LingoMingo 会把你可能认识的单词显示为绿色，让新单词更显眼。可选。',
   'setup.aiTitle': 'AI 翻译',
   'setup.aiHint':
-    '当 YouTube 没有你的语言的人工字幕时，AI 模型会翻译字幕。它还会在单词弹窗中解释单词。你需要 API 密钥或本地模型。可选。',
+    '当 YouTube 没有你的语言的人工字幕时，AI 模型会翻译字幕。它还会在单词弹窗中解释单词。你需要 API 密钥或本地模型。Google Gemini 和 Groq 是免费的：按下面的步骤获取免费密钥。可选。',
   'setup.readyTitle': '准备就绪',
   'setup.readyHint':
     '打开一个带有{lang}字幕的 YouTube 视频。LingoMingo 字幕栏会显示在视频上。点击单词即可查看释义并保存。',
@@ -199,7 +199,11 @@ export default {
 
   'ai.provider': '服务提供商',
   'ai.optGemini': 'Google Gemini API（免费层）',
+  'ai.optGroq': 'Groq API（免费层）',
   'ai.optOpenrouter': 'OpenRouter（免费模型）',
+  'ai.groupFree': '免费',
+  'ai.groupPaid': '付费',
+  'ai.groupLocal': '在你的电脑上（免费）',
   'ai.optOllama': 'Ollama（本地）',
   'ai.optLmstudio': 'LM Studio（本地）',
   'ai.optLocal': '其他本地服务器（llama.cpp、vLLM 等）',
@@ -215,6 +219,13 @@ export default {
   'ai.geminiKeyHint': '只保存在此浏览器中。在 {link} 获取免费密钥。',
   'ai.geminiTip': 'Flash-Lite 最快，免费额度也最高。',
   'ai.keyHint': '只保存在此浏览器中。在 {link} 获取密钥。',
+  'ai.groqTip': '120b 翻译质量更好。20b 更快。',
+  'ai.freeKeySetup': '获取免费密钥（约 1 分钟）',
+  'ai.geminiStep1': '打开 {link}，并用你的 Google 账号登录。',
+  'ai.groqStep1': '打开 {link} 并登录，或注册一个免费账号。不需要信用卡。',
+  'ai.keyStep2': '点击“Create API key”，然后复制密钥。',
+  'ai.keyStep3': '把密钥粘贴到下方的“API 密钥”字段中。',
+  'ai.keyStep4': '点击底部的“{button}”，检查是否可用。',
   'ai.openrouterTip': '{model} 会随机选择一个免费模型。在 {link} 查看所有免费模型。',
   'ai.fastest': '最快',
   'ai.recommended': '推荐',
@@ -256,7 +267,12 @@ export default {
     '免费层：不收费，但有每日限额。Google 在 Google AI Studio 中显示你的限额。遇到错误 429 时，请等待或明天再试。',
   'ai.geminiTrain':
     '在免费层，Google 会用你的请求改进其产品，Google 的人员可以阅读这些请求。要阻止这一点，请在 Google AI Studio 中开启计费。之后每次请求都要付费。',
-  'ai.geminiEu': '在欧盟（EEA）、瑞士和英国，Google 的条款只允许使用付费层。',
+  'ai.geminiEu':
+    '在欧盟（EEA）、瑞士和英国，Google 的条款只允许使用付费层。在这些地区请使用 Groq，它是免费的。',
+  'ai.groqFree':
+    '免费层：不收费，但有每分钟和每日限额。Groq 在 Groq 控制台中显示你的限额。遇到错误 429 时，请稍等或明天再试。',
+  'ai.groqTrain':
+    '默认情况下，Groq 不会保存你的请求。它最多可保存日志 30 天，用于发现滥用。数据存储在美国。',
   'ai.openrouterFree':
     '免费模型（名称以 ":free" 结尾）不收费。限额：每分钟 20 次、每天 50 次请求。一次性购买 10 美元额度后：每天 1000 次。其他模型需付费。',
   'ai.openrouterTrain':

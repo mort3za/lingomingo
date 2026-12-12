@@ -88,6 +88,7 @@ export type Provider =
   | 'grok'
   | 'deepseek'
   | 'gemini'
+  | 'groq'
   | 'openrouter'
   | 'ollama'
   | 'lmstudio'
@@ -114,6 +115,8 @@ export interface Settings {
   deepseekModel: string
   geminiKey: string
   geminiModel: string
+  groqKey: string
+  groqModel: string
   openrouterKey: string
   openrouterModel: string
   ollamaBaseUrl: string
@@ -171,7 +174,7 @@ export const DEFAULT_SETTINGS: Settings = {
   uiLang: '',
   studyLang: 'de',
   nativeLang: 'en',
-  provider: 'claude',
+  provider: 'gemini',
   claudeKey: '',
   claudeModel: 'claude-haiku-5-5',
   openaiKey: '',
@@ -182,6 +185,8 @@ export const DEFAULT_SETTINGS: Settings = {
   deepseekModel: 'deepseek-flash',
   geminiKey: '',
   geminiModel: 'gemini-3.5-flash-lite',
+  groqKey: '',
+  groqModel: 'openai/gpt-oss-120b',
   openrouterKey: '',
   openrouterModel: 'google/gemma-4-31b-it:free',
   ollamaBaseUrl: 'http://localhost:11434/v1',
@@ -226,6 +231,7 @@ export const SECRET_KEYS = [
   'grokKey',
   'deepseekKey',
   'geminiKey',
+  'groqKey',
   'openrouterKey',
 ] as const satisfies (keyof Settings)[]
 
@@ -237,6 +243,7 @@ export function aiConfigured(s: Settings): boolean {
     grok: s.grokKey,
     deepseek: s.deepseekKey,
     gemini: s.geminiKey,
+    groq: s.groqKey,
     openrouter: s.openrouterKey,
     ollama: s.ollamaModel,
     lmstudio: s.lmstudioModel,

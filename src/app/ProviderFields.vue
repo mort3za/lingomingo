@@ -63,6 +63,7 @@ const NOTES: Partial<Record<Provider, { text: Key; warn?: boolean }[]>> = {
     { text: 'ai.geminiTrain', warn: true },
     { text: 'ai.geminiEu', warn: true },
   ],
+  groq: [{ text: 'ai.groqFree' }, { text: 'ai.perRequest' }, { text: 'ai.groqTrain' }],
   openrouter: [
     { text: 'ai.openrouterFree' },
     { text: 'ai.perRequest' },
@@ -82,6 +83,16 @@ const SETUP = {
 } as const
 const fillIn = (p: keyof typeof SETUP) => Object.assign(settings.value, SETUP[p])
 
+// Where to get a free key, for the steps box.
+const FREE_KEY: Partial<Record<Provider, { url: string; site: string; step1: Key }>> = {
+  gemini: {
+    url: 'https://aistudio.google.com/api-keys',
+    site: 'Google AI Studio',
+    step1: 'ai.geminiStep1',
+  },
+  groq: { url: 'https://console.groq.com/keys', site: 'console.groq.com', step1: 'ai.groqStep1' },
+}
+
 const example = 'ms-1 font-mono text-neutral-400 underline hover:text-fg'
 const link = 'underline hover:text-fg'
 </script>
@@ -91,16 +102,44 @@ const link = 'underline hover:text-fg'
     <div>
       <label :class="label" for="provider">{{ t('ai.provider') }}</label>
       <select id="provider" v-model="settings.provider" :class="input">
-        <option value="claude">Claude API</option>
-        <option value="openai">OpenAI API (ChatGPT)</option>
-        <option value="grok">xAI API (Grok)</option>
-        <option value="deepseek">DeepSeek API</option>
-        <option value="gemini">{{ t('ai.optGemini') }}</option>
-        <option value="openrouter">{{ t('ai.optOpenrouter') }}</option>
-        <option value="ollama">{{ t('ai.optOllama') }}</option>
-        <option value="lmstudio">{{ t('ai.optLmstudio') }}</option>
-        <option value="local">{{ t('ai.optLocal') }}</option>
+        <optgroup :label="t('ai.groupFree')">
+          <option value="gemini">{{ t('ai.optGemini') }}</option>
+          <option value="groq">{{ t('ai.optGroq') }}</option>
+          <option value="openrouter">{{ t('ai.optOpenrouter') }}</option>
+        </optgroup>
+        <optgroup :label="t('ai.groupPaid')">
+          <option value="claude">Claude API</option>
+          <option value="openai">OpenAI API (ChatGPT)</option>
+          <option value="grok">xAI API (Grok)</option>
+          <option value="deepseek">DeepSeek API</option>
+        </optgroup>
+        <optgroup :label="t('ai.groupLocal')">
+          <option value="ollama">{{ t('ai.optOllama') }}</option>
+          <option value="lmstudio">{{ t('ai.optLmstudio') }}</option>
+          <option value="local">{{ t('ai.optLocal') }}</option>
+        </optgroup>
       </select>
+    </div>
+
+    <div
+      v-if="FREE_KEY[settings.provider]"
+      class="rounded border border-fg/10 p-3 text-xs text-neutral-400"
+    >
+      <p class="font-medium text-neutral-300">{{ t('ai.freeKeySetup') }}</p>
+      <ol class="mt-2 list-decimal space-y-1 ps-4">
+        <li>
+          <T :k="FREE_KEY[settings.provider]!.step1">
+            <template #link>
+              <a :href="FREE_KEY[settings.provider]!.url" target="_blank" :class="link">{{
+                FREE_KEY[settings.provider]!.site
+              }}</a>
+            </template>
+          </T>
+        </li>
+        <li>{{ t('ai.keyStep2') }}</li>
+        <li>{{ t('ai.keyStep3') }}</li>
+        <li>{{ t('ai.keyStep4', { button: t('ai.test') }) }}</li>
+      </ol>
     </div>
 
     <template v-if="settings.provider === 'claude'">
@@ -262,6 +301,39 @@ const link = 'underline hover:text-fg'
             {{ m }}
           </button>
           — {{ t('ai.geminiTip') }}
+        </p>
+      </div>
+    </template>
+
+    <template v-else-if="settings.provider === 'groq'">
+      <div>
+        <label :class="label" for="grkey">{{ t('ai.apiKey') }}</label>
+        <SecretInput id="grkey" v-model="settings.groqKey" placeholder="gsk_..." />
+        <p class="mt-1 text-xs text-neutral-500">
+          <T k="ai.geminiKeyHint">
+            <template #link>
+              <a href="https://console.groq.com/keys" target="_blank" :class="link"
+                >console.groq.com</a
+              >
+            </template>
+          </T>
+        </p>
+      </div>
+      <div>
+        <label :class="label" for="grmodel">{{ t('ai.model') }}</label>
+        <input id="grmodel" v-model="settings.groqModel" :class="input" />
+        <p class="mt-1 text-xs text-neutral-500">
+          {{ t('common.examples') }}
+          <button
+            v-for="m in ['openai/gpt-oss-120b', 'openai/gpt-oss-20b']"
+            :key="m"
+            type="button"
+            :class="example"
+            @click="settings.groqModel = m"
+          >
+            {{ m }}
+          </button>
+          — {{ t('ai.groqTip') }}
         </p>
       </div>
     </template>

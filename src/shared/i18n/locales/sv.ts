@@ -111,7 +111,7 @@ export default {
   'setup.vocabHint': 'LingoMingo visar ord du troligen kan i grönt, så att nya ord syns. Valfritt.',
   'setup.aiTitle': 'AI-översättning',
   'setup.aiHint':
-    'När YouTube saknar undertexter gjorda av människor på ditt språk översätter en AI-modell dem. Den förklarar också ord i ordfönstret. Du behöver en API-nyckel eller en lokal modell. Valfritt.',
+    'När YouTube saknar undertexter gjorda av människor på ditt språk översätter en AI-modell dem. Den förklarar också ord i ordfönstret. Du behöver en API-nyckel eller en lokal modell. Google Gemini och Groq är gratis: följ stegen nedan för att få en gratis nyckel. Valfritt.',
   'setup.readyTitle': 'Allt är klart',
   'setup.readyHint':
     'Öppna en YouTube-video med undertexter på {lang}. LingoMingos undertextfält visas på videon. Klicka på ett ord för att se betydelsen och spara det.',
@@ -206,7 +206,11 @@ export default {
 
   'ai.provider': 'Leverantör',
   'ai.optGemini': 'Google Gemini API (gratisnivå)',
+  'ai.optGroq': 'Groq API (gratisnivå)',
   'ai.optOpenrouter': 'OpenRouter (gratismodeller)',
+  'ai.groupFree': 'Gratis',
+  'ai.groupPaid': 'Betald',
+  'ai.groupLocal': 'På din dator (gratis)',
   'ai.optOllama': 'Ollama (lokal)',
   'ai.optLmstudio': 'LM Studio (lokal)',
   'ai.optLocal': 'Annan lokal server (llama.cpp, vLLM, ...)',
@@ -222,6 +226,14 @@ export default {
   'ai.geminiKeyHint': 'Sparas bara i den här webbläsaren. Skaffa en gratis nyckel i {link}.',
   'ai.geminiTip': 'Flash-Lite är snabbast och har de högsta gratisgränserna.',
   'ai.keyHint': 'Sparas bara i den här webbläsaren. Skaffa en nyckel på {link}.',
+  'ai.groqTip': '120b ger bättre översättningar. 20b är snabbare.',
+  'ai.freeKeySetup': 'Skaffa en gratis nyckel (cirka 1 minut)',
+  'ai.geminiStep1': 'Öppna {link} och logga in med ditt Google-konto.',
+  'ai.groqStep1':
+    'Öppna {link} och logga in, eller skapa ett gratis konto. Du behöver inget kreditkort.',
+  'ai.keyStep2': 'Klicka på ”Create API key” och kopiera sedan nyckeln.',
+  'ai.keyStep3': 'Klistra in nyckeln i fältet ”API-nyckel” nedan.',
+  'ai.keyStep4': 'Klicka på ”{button}” längst ned för att se att det fungerar.',
   'ai.openrouterTip': '{model} väljer en gratismodell slumpvis. Se alla gratismodeller på {link}.',
   'ai.fastest': 'Snabbast',
   'ai.recommended': 'Rekommenderas',
@@ -269,7 +281,11 @@ export default {
   'ai.geminiTrain':
     'På gratisnivån använder Google dina förfrågningar för att förbättra sina produkter, och personer på Google kan läsa dem. Slå på fakturering i Google AI Studio för att stoppa det. Då betalar du för varje förfrågan.',
   'ai.geminiEu':
-    'I EU (EES), Schweiz och Storbritannien tillåter Googles villkor bara den betalda nivån.',
+    'I EU (EES), Schweiz och Storbritannien tillåter Googles villkor bara den betalda nivån. Använd Groq gratis där.',
+  'ai.groqFree':
+    'Gratisnivå: ingen kostnad, men med gränser per minut och per dag. Groq visar dina gränser i Groq-konsolen. Om du får fel 429, vänta lite eller försök igen i morgon.',
+  'ai.groqTrain':
+    'Som standard sparar Groq inte dina förfrågningar. Det kan spara loggar i upp till 30 dagar för att hitta missbruk. Data lagras i USA.',
   'ai.openrouterFree':
     'Gratismodeller (namn som slutar på ":free") kostar inget. Gränser: 20 förfrågningar per minut och 50 per dag. Efter ett engångsköp av 10 USD i kredit: 1000 per dag. Andra modeller är betalda.',
   'ai.openrouterTrain':

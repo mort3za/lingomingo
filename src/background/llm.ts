@@ -154,6 +154,27 @@ async function request(
     )
   }
 
+  if (settings.provider === 'groq') {
+    if (!settings.groqKey) throw new Error(t('err.addKey', { name: 'Groq' }))
+    const args = [
+      'Groq API',
+      'https://api.groq.com/openai/v1',
+      settings.groqModel,
+      system,
+      user,
+      call,
+      settings.groqKey,
+    ] as const
+    // Less thinking: faster, and it uses less of the free token limit. Models without the "low"
+    // level (Qwen, Llama) reject it: then ask again without it.
+    try {
+      return await chat(...args, { reasoning_effort: 'low' })
+    } catch (e) {
+      if (!(e instanceof Error && /^Groq API 400/.test(e.message))) throw e
+      return chat(...args)
+    }
+  }
+
   if (settings.provider === 'openrouter') {
     if (!settings.openrouterKey) throw new Error(t('err.addKey', { name: 'OpenRouter' }))
     const args = [
@@ -228,7 +249,7 @@ async function request(
   )
 }
 
-/** OpenAI-compatible chat completion (OpenAI, xAI, DeepSeek, Gemini, OpenRouter, Ollama, llama.cpp, LM Studio). */
+/** OpenAI-compatible chat completion (OpenAI, xAI, DeepSeek, Gemini, Groq, OpenRouter, Ollama, llama.cpp, LM Studio). */
 async function chat(
   label: string,
   baseUrl: string,

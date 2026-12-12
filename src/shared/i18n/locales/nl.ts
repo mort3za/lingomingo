@@ -112,7 +112,7 @@ export default {
     'LingoMingo toont woorden die je waarschijnlijk kent in het groen, zodat nieuwe woorden opvallen. Optioneel.',
   'setup.aiTitle': 'AI-vertaling',
   'setup.aiHint':
-    'Als YouTube geen door mensen gemaakte ondertitels in jouw taal heeft, vertaalt een AI-model ze. Het legt ook woorden uit in het woordvenster. Je hebt een API-sleutel of een lokaal model nodig. Optioneel.',
+    'Als YouTube geen door mensen gemaakte ondertitels in jouw taal heeft, vertaalt een AI-model ze. Het legt ook woorden uit in het woordvenster. Je hebt een API-sleutel of een lokaal model nodig. Google Gemini en Groq zijn gratis: volg de stappen hieronder om een gratis sleutel te krijgen. Optioneel.',
   'setup.readyTitle': 'Je bent klaar',
   'setup.readyHint':
     'Open een YouTube-video met ondertitels in het {lang}. De ondertitelbalk van LingoMingo verschijnt op de video. Klik op een woord om de betekenis te zien en het op te slaan.',
@@ -209,7 +209,11 @@ export default {
 
   'ai.provider': 'Aanbieder',
   'ai.optGemini': 'Google Gemini API (gratis niveau)',
+  'ai.optGroq': 'Groq API (gratis niveau)',
   'ai.optOpenrouter': 'OpenRouter (gratis modellen)',
+  'ai.groupFree': 'Gratis',
+  'ai.groupPaid': 'Betaald',
+  'ai.groupLocal': 'Op je computer (gratis)',
   'ai.optOllama': 'Ollama (lokaal)',
   'ai.optLmstudio': 'LM Studio (lokaal)',
   'ai.optLocal': 'Andere lokale server (llama.cpp, vLLM, ...)',
@@ -225,6 +229,14 @@ export default {
   'ai.geminiKeyHint': 'Alleen in deze browser opgeslagen. Haal een gratis sleutel in {link}.',
   'ai.geminiTip': 'Flash-Lite is het snelst en heeft de hoogste gratis limieten.',
   'ai.keyHint': 'Alleen in deze browser opgeslagen. Haal een sleutel op {link}.',
+  'ai.groqTip': '120b geeft betere vertalingen. 20b is sneller.',
+  'ai.freeKeySetup': 'Haal een gratis sleutel (ongeveer 1 minuut)',
+  'ai.geminiStep1': 'Open {link} en log in met je Google-account.',
+  'ai.groqStep1':
+    'Open {link} en log in, of maak een gratis account. Je hebt geen creditcard nodig.',
+  'ai.keyStep2': 'Klik op "Create API key" en kopieer de sleutel.',
+  'ai.keyStep3': 'Plak de sleutel in het veld "API-sleutel" hieronder.',
+  'ai.keyStep4': 'Klik onderaan op "{button}" om te controleren of het werkt.',
   'ai.openrouterTip':
     '{model} kiest willekeurig een gratis model. Zie alle gratis modellen op {link}.',
   'ai.fastest': 'Snelst',
@@ -276,7 +288,11 @@ export default {
   'ai.geminiTrain':
     'Op het gratis niveau gebruikt Google je verzoeken om zijn producten te verbeteren, en mensen bij Google kunnen ze lezen. Zet facturering aan in Google AI Studio om dit te stoppen. Dan betaal je per verzoek.',
   'ai.geminiEu':
-    'In de EU (EER), Zwitserland en het VK staan de voorwaarden van Google alleen het betaalde niveau toe.',
+    'In de EU (EER), Zwitserland en het VK staan de voorwaarden van Google alleen het betaalde niveau toe. Gebruik daar Groq gratis.',
+  'ai.groqFree':
+    'Gratis niveau: geen kosten, maar met limieten per minuut en per dag. Groq toont je limieten in de Groq-console. Krijg je fout 429, wacht dan even of probeer het morgen opnieuw.',
+  'ai.groqTrain':
+    'Standaard bewaart Groq je verzoeken niet. Het kan logs tot 30 dagen bewaren om misbruik te vinden. De gegevens worden in de VS opgeslagen.',
   'ai.openrouterFree':
     'Gratis modellen (namen die eindigen op ":free") kosten niets. Limieten: 20 verzoeken per minuut en 50 per dag. Na eenmalig 10 USD tegoed kopen: 1000 per dag. Andere modellen zijn betaald.',
   'ai.openrouterTrain':

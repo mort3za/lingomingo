@@ -36,7 +36,7 @@ export default defineManifest(({ command, mode }) => {
     // unlimitedStorage: subtitle translations are cached per video.
     // identity, alarms: Google Drive sync of the saved items. Both show no install warning.
     permissions: ['storage', 'unlimitedStorage', 'identity', 'alarms'],
-    // The background calls the Claude, OpenAI, xAI (Grok), DeepSeek, Gemini and OpenRouter APIs, and a local model (Ollama, llama.cpp).
+    // The background calls the Claude, OpenAI, xAI (Grok), DeepSeek, Gemini, Groq and OpenRouter APIs, and a local model (Ollama, llama.cpp).
     // The Media page reads YouTube channel RSS feeds.
     host_permissions: [
       'https://www.youtube.com/*',
@@ -45,6 +45,7 @@ export default defineManifest(({ command, mode }) => {
       'https://api.x.ai/*',
       'https://api.deepseek.com/*',
       'https://generativelanguage.googleapis.com/*',
+      'https://api.groq.com/*',
       'https://openrouter.ai/*',
       'http://localhost/*',
       'http://127.0.0.1/*',

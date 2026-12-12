@@ -116,7 +116,7 @@ export default {
     'LingoMingo büyük olasılıkla bildiğiniz kelimeleri yeşil gösterir, böylece yeni kelimeler öne çıkar. İsteğe bağlı.',
   'setup.aiTitle': 'Yapay zekâ çevirisi',
   'setup.aiHint':
-    "YouTube'da dilinizde insan yapımı altyazı yoksa bir yapay zekâ modeli onları çevirir. Kelime penceresinde kelimeleri de açıklar. Bir API anahtarı veya yerel bir model gerekir. İsteğe bağlı.",
+    "YouTube'da dilinizde insan yapımı altyazı yoksa bir yapay zekâ modeli onları çevirir. Kelime penceresinde kelimeleri de açıklar. Bir API anahtarı veya yerel bir model gerekir. Google Gemini ve Groq ücretsizdir: ücretsiz bir anahtar almak için aşağıdaki adımları izleyin. İsteğe bağlı.",
   'setup.readyTitle': 'Hazırsınız',
   'setup.readyHint':
     '{lang} altyazılı bir YouTube videosu açın. LingoMingo altyazı çubuğu videonun üzerinde görünür. Anlamını görmek ve kaydetmek için bir kelimeye tıklayın.',
@@ -215,7 +215,11 @@ export default {
 
   'ai.provider': 'Sağlayıcı',
   'ai.optGemini': 'Google Gemini API (ücretsiz katman)',
+  'ai.optGroq': 'Groq API (ücretsiz katman)',
   'ai.optOpenrouter': 'OpenRouter (ücretsiz modeller)',
+  'ai.groupFree': 'Ücretsiz',
+  'ai.groupPaid': 'Ücretli',
+  'ai.groupLocal': 'Bilgisayarınızda (ücretsiz)',
   'ai.optOllama': 'Ollama (yerel)',
   'ai.optLmstudio': 'LM Studio (yerel)',
   'ai.optLocal': 'Başka bir yerel sunucu (llama.cpp, vLLM, ...)',
@@ -231,6 +235,14 @@ export default {
   'ai.geminiKeyHint': 'Yalnızca bu tarayıcıda saklanır. {link} üzerinden ücretsiz anahtar alın.',
   'ai.geminiTip': 'Flash-Lite en hızlısıdır ve en yüksek ücretsiz sınırlara sahiptir.',
   'ai.keyHint': 'Yalnızca bu tarayıcıda saklanır. {link} üzerinden anahtar alın.',
+  'ai.groqTip': '120b daha iyi çeviriler verir. 20b daha hızlıdır.',
+  'ai.freeKeySetup': 'Ücretsiz bir anahtar alın (yaklaşık 1 dakika)',
+  'ai.geminiStep1': '{link} sitesini açın ve Google hesabınızla giriş yapın.',
+  'ai.groqStep1':
+    '{link} sitesini açın ve giriş yapın veya ücretsiz bir hesap oluşturun. Kredi kartına ihtiyacınız yok.',
+  'ai.keyStep2': '"Create API key" düğmesine tıklayın, sonra anahtarı kopyalayın.',
+  'ai.keyStep3': 'Anahtarı aşağıdaki "API anahtarı" alanına yapıştırın.',
+  'ai.keyStep4': 'Çalıştığını denetlemek için en alttaki "{button}" düğmesine tıklayın.',
   'ai.openrouterTip': '{model} rastgele ücretsiz bir model seçer. Tüm ücretsiz modeller: {link}.',
   'ai.fastest': 'En hızlı',
   'ai.recommended': 'Önerilen',
@@ -278,7 +290,11 @@ export default {
   'ai.geminiTrain':
     "Ücretsiz katmanda Google isteklerinizi ürünlerini geliştirmek için kullanır ve Google çalışanları onları okuyabilir. Bunu durdurmak için Google AI Studio'da faturalandırmayı açın. O zaman her istek için ödeme yaparsınız.",
   'ai.geminiEu':
-    "AB (AEA), İsviçre ve Birleşik Krallık'ta Google koşulları yalnızca ücretli katmana izin verir.",
+    "AB (AEA), İsviçre ve Birleşik Krallık'ta Google koşulları yalnızca ücretli katmana izin verir. Orada Groq’u ücretsiz kullanın.",
+  'ai.groqFree':
+    'Ücretsiz katman: ücret yok ama dakikalık ve günlük sınırlar var. Groq sınırlarınızı Groq konsolunda gösterir. 429 hatası alırsanız biraz bekleyin veya yarın tekrar deneyin.',
+  'ai.groqTrain':
+    'Varsayılan olarak Groq isteklerinizi saklamaz. Kötüye kullanımı bulmak için günlükleri en fazla 30 gün saklayabilir. Veriler ABD’de saklanır.',
   'ai.openrouterFree':
     'Ücretsiz modeller (":free" ile biten adlar) ücretsizdir. Sınırlar: dakikada 20, günde 50 istek. Bir kez 10 USD kredi aldıktan sonra: günde 1000. Diğer modeller ücretlidir.',
   'ai.openrouterTrain':

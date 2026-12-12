@@ -124,7 +124,7 @@ const en = {
     'LingoMingo shows the words you probably know in green, so new words stand out. Optional.',
   'setup.aiTitle': 'AI translation',
   'setup.aiHint':
-    'When YouTube has no human-made subtitles in your language, an AI model translates them. It also explains words in the word popup. You need an API key or a local model. Optional.',
+    'When YouTube has no human-made subtitles in your language, an AI model translates them. It also explains words in the word popup. You need an API key or a local model. Google Gemini and Groq are free: follow the steps below to get a free key. Optional.',
   'setup.readyTitle': 'You are ready',
   'setup.readyHint':
     'Open a YouTube video with {lang} subtitles. The LingoMingo subtitle bar shows on the video. Click a word to see its meaning and save it.',
@@ -224,7 +224,11 @@ const en = {
   // ---- AI provider ----
   'ai.provider': 'Provider',
   'ai.optGemini': 'Google Gemini API (free tier)',
+  'ai.optGroq': 'Groq API (free tier)',
   'ai.optOpenrouter': 'OpenRouter (free models)',
+  'ai.groupFree': 'Free',
+  'ai.groupPaid': 'Paid',
+  'ai.groupLocal': 'On your computer (free)',
   'ai.optOllama': 'Ollama (local)',
   'ai.optLmstudio': 'LM Studio (local)',
   'ai.optLocal': 'Other local server (llama.cpp, vLLM, ...)',
@@ -240,6 +244,13 @@ const en = {
   'ai.geminiKeyHint': 'Stored only in this browser. Get a free key in {link}.',
   'ai.geminiTip': 'Flash-Lite is the fastest, and has the highest free limits.',
   'ai.keyHint': 'Stored only in this browser. Get a key on {link}.',
+  'ai.groqTip': '120b gives better translations. 20b is faster.',
+  'ai.freeKeySetup': 'Get a free key (about 1 minute)',
+  'ai.geminiStep1': 'Open {link} and sign in with your Google account.',
+  'ai.groqStep1': 'Open {link} and sign in, or make a free account. You do not need a credit card.',
+  'ai.keyStep2': 'Click "Create API key", then copy the key.',
+  'ai.keyStep3': 'Paste the key in the "API key" field below.',
+  'ai.keyStep4': 'Click "{button}" at the bottom to check that it works.',
   'ai.openrouterTip': '{model} selects a free model at random. See all free models on {link}.',
   'ai.fastest': 'Fastest',
   'ai.recommended': 'Recommended',
@@ -286,7 +297,11 @@ const en = {
   'ai.geminiTrain':
     'On the free tier, Google uses your requests to improve its products, and people at Google can read them. To stop this, turn on billing in Google AI Studio. Then you pay for each request.',
   'ai.geminiEu':
-    'In the EU (EEA), Switzerland and the UK, the Google terms allow only the paid tier.',
+    'In the EU (EEA), Switzerland and the UK, the Google terms allow only the paid tier. Use Groq there for free.',
+  'ai.groqFree':
+    'Free tier: no cost, but with limits per minute and per day. Groq shows your limits in the Groq console. When you get error 429, wait a little, or try again tomorrow.',
+  'ai.groqTrain':
+    'By default, Groq does not keep your requests. It can keep logs for up to 30 days to find abuse. The data is stored in the US.',
   'ai.openrouterFree':
     'Free models (names that end in ":free") have no cost. Limits: 20 requests per minute and 50 per day. After you buy 10 USD of credit one time: 1000 per day. Other models are paid.',
   'ai.openrouterTrain':

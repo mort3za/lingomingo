@@ -122,7 +122,7 @@ export default {
     'LingoMingo pokazuje na zielono słowa, które prawdopodobnie znasz, żeby nowe słowa się wyróżniały. Opcjonalne.',
   'setup.aiTitle': 'Tłumaczenie AI',
   'setup.aiHint':
-    'Gdy YouTube nie ma napisów stworzonych przez ludzi w Twoim języku, tłumaczy je model AI. Objaśnia też słowa w oknie słowa. Potrzebujesz klucza API lub modelu lokalnego. Opcjonalne.',
+    'Gdy YouTube nie ma napisów stworzonych przez ludzi w Twoim języku, tłumaczy je model AI. Objaśnia też słowa w oknie słowa. Potrzebujesz klucza API lub modelu lokalnego. Google Gemini i Groq są darmowe: wykonaj poniższe kroki, aby zdobyć darmowy klucz. Opcjonalne.',
   'setup.readyTitle': 'Wszystko gotowe',
   'setup.readyHint':
     'Otwórz film na YouTube z napisami (język: {lang}). Pasek napisów LingoMingo pojawi się na filmie. Kliknij słowo, żeby zobaczyć jego znaczenie i je zapisać.',
@@ -221,7 +221,11 @@ export default {
 
   'ai.provider': 'Dostawca',
   'ai.optGemini': 'Google Gemini API (darmowy plan)',
+  'ai.optGroq': 'Groq API (darmowy plan)',
   'ai.optOpenrouter': 'OpenRouter (darmowe modele)',
+  'ai.groupFree': 'Darmowe',
+  'ai.groupPaid': 'Płatne',
+  'ai.groupLocal': 'Na Twoim komputerze (darmowe)',
   'ai.optOllama': 'Ollama (lokalnie)',
   'ai.optLmstudio': 'LM Studio (lokalnie)',
   'ai.optLocal': 'Inny lokalny serwer (llama.cpp, vLLM, ...)',
@@ -237,6 +241,14 @@ export default {
   'ai.geminiKeyHint': 'Zapisany tylko w tej przeglądarce. Darmowy klucz zdobędziesz w {link}.',
   'ai.geminiTip': 'Flash-Lite jest najszybszy i ma najwyższe darmowe limity.',
   'ai.keyHint': 'Zapisany tylko w tej przeglądarce. Klucz zdobędziesz na {link}.',
+  'ai.groqTip': 'Model 120b daje lepsze tłumaczenia. Model 20b jest szybszy.',
+  'ai.freeKeySetup': 'Zdobądź darmowy klucz (około 1 minuty)',
+  'ai.geminiStep1': 'Otwórz {link} i zaloguj się na swoje konto Google.',
+  'ai.groqStep1':
+    'Otwórz {link} i zaloguj się albo załóż darmowe konto. Nie potrzebujesz karty kredytowej.',
+  'ai.keyStep2': 'Kliknij „Create API key”, a potem skopiuj klucz.',
+  'ai.keyStep3': 'Wklej klucz w polu „Klucz API” poniżej.',
+  'ai.keyStep4': 'Kliknij „{button}” na dole, aby sprawdzić, czy to działa.',
   'ai.openrouterTip': '{model} losowo wybiera darmowy model. Wszystkie darmowe modele na {link}.',
   'ai.fastest': 'Najszybszy',
   'ai.recommended': 'Zalecany',
@@ -283,7 +295,11 @@ export default {
   'ai.geminiTrain':
     'W darmowym planie Google używa Twoich żądań do ulepszania swoich produktów, a ludzie w Google mogą je czytać. Aby temu zapobiec, włącz płatności w Google AI Studio. Wtedy płacisz za każde żądanie.',
   'ai.geminiEu':
-    'W UE (EOG), Szwajcarii i Wielkiej Brytanii warunki Google dopuszczają tylko płatny plan.',
+    'W UE (EOG), Szwajcarii i Wielkiej Brytanii warunki Google dopuszczają tylko płatny plan. Tam użyj Groq za darmo.',
+  'ai.groqFree':
+    'Darmowy plan: bez kosztów, ale z limitami na minutę i na dzień. Groq pokazuje Twoje limity w konsoli Groq. Gdy dostaniesz błąd 429, poczekaj chwilę albo spróbuj jutro.',
+  'ai.groqTrain':
+    'Domyślnie Groq nie przechowuje Twoich żądań. Może przechowywać logi do 30 dni, aby wykrywać nadużycia. Dane są przechowywane w USA.',
   'ai.openrouterFree':
     'Darmowe modele (nazwy kończące się na ":free") nic nie kosztują. Limity: 20 żądań na minutę i 50 dziennie. Po jednorazowym zakupie 10 USD kredytu: 1000 dziennie. Inne modele są płatne.',
   'ai.openrouterTrain':

@@ -112,7 +112,7 @@ export default {
     'LingoMingo는 아실 것 같은 단어를 초록색으로 표시해 새 단어가 눈에 띄게 합니다. 선택 사항.',
   'setup.aiTitle': 'AI 번역',
   'setup.aiHint':
-    'YouTube에 내 언어로 된 사람이 만든 자막이 없으면 AI 모델이 번역합니다. 단어 팝업에서 단어도 설명합니다. API 키나 로컬 모델이 필요합니다. 선택 사항.',
+    'YouTube에 내 언어로 된 사람이 만든 자막이 없으면 AI 모델이 번역합니다. 단어 팝업에서 단어도 설명합니다. API 키나 로컬 모델이 필요합니다. Google Gemini와 Groq는 무료입니다. 아래 단계를 따라 무료 키를 받으세요. 선택 사항.',
   'setup.readyTitle': '준비되었습니다',
   'setup.readyHint':
     '{lang} 자막이 있는 YouTube 동영상을 여세요. LingoMingo 자막 막대가 동영상 위에 표시됩니다. 단어를 클릭하면 뜻을 보고 저장할 수 있습니다.',
@@ -204,7 +204,11 @@ export default {
 
   'ai.provider': '제공자',
   'ai.optGemini': 'Google Gemini API (무료 등급)',
+  'ai.optGroq': 'Groq API (무료 등급)',
   'ai.optOpenrouter': 'OpenRouter (무료 모델)',
+  'ai.groupFree': '무료',
+  'ai.groupPaid': '유료',
+  'ai.groupLocal': '내 컴퓨터에서 (무료)',
   'ai.optOllama': 'Ollama (로컬)',
   'ai.optLmstudio': 'LM Studio (로컬)',
   'ai.optLocal': '다른 로컬 서버 (llama.cpp, vLLM, ...)',
@@ -220,6 +224,13 @@ export default {
   'ai.geminiKeyHint': '이 브라우저에만 저장됩니다. {link}에서 무료 키를 받으세요.',
   'ai.geminiTip': 'Flash-Lite가 가장 빠르고 무료 한도도 가장 높습니다.',
   'ai.keyHint': '이 브라우저에만 저장됩니다. {link}에서 키를 받으세요.',
+  'ai.groqTip': '120b는 번역 품질이 더 좋습니다. 20b는 더 빠릅니다.',
+  'ai.freeKeySetup': '무료 키 받기 (약 1분)',
+  'ai.geminiStep1': '{link}에 접속해 Google 계정으로 로그인하세요.',
+  'ai.groqStep1': '{link}에 접속해 로그인하거나 무료 계정을 만드세요. 신용카드는 필요 없습니다.',
+  'ai.keyStep2': '"Create API key" 버튼을 클릭한 다음 키를 복사하세요.',
+  'ai.keyStep3': '아래 "API 키" 입력란에 키를 붙여넣으세요.',
+  'ai.keyStep4': '맨 아래의 "{button}" 버튼을 클릭해 작동하는지 확인하세요.',
   'ai.openrouterTip':
     '{model}은 무료 모델을 무작위로 고릅니다. 모든 무료 모델은 {link}에서 보세요.',
   'ai.fastest': '가장 빠름',
@@ -265,7 +276,12 @@ export default {
     '무료 등급: 비용은 없지만 하루 한도가 있습니다. Google AI Studio에서 한도를 확인할 수 있습니다. 오류 429가 나면 기다리거나 내일 다시 시도하세요.',
   'ai.geminiTrain':
     '무료 등급에서는 Google이 요청을 제품 개선에 쓰며, Google 직원이 읽을 수 있습니다. 이를 막으려면 Google AI Studio에서 결제를 켜세요. 그러면 요청마다 비용을 냅니다.',
-  'ai.geminiEu': 'EU(EEA), 스위스, 영국에서는 Google 약관상 유료 등급만 쓸 수 있습니다.',
+  'ai.geminiEu':
+    'EU(EEA), 스위스, 영국에서는 Google 약관상 유료 등급만 쓸 수 있습니다. 이 지역에서는 Groq를 무료로 사용하세요.',
+  'ai.groqFree':
+    '무료 등급: 비용은 없지만 분당·하루 한도가 있습니다. Groq 콘솔에서 한도를 확인할 수 있습니다. 오류 429가 나면 잠시 기다리거나 내일 다시 시도하세요.',
+  'ai.groqTrain':
+    '기본적으로 Groq는 요청을 보관하지 않습니다. 악용을 찾기 위해 로그를 최대 30일 동안 보관할 수 있습니다. 데이터는 미국에 저장됩니다.',
   'ai.openrouterFree':
     '무료 모델(이름이 ":free"로 끝남)은 비용이 없습니다. 한도: 분당 20회, 하루 50회. 10 USD 크레딧을 한 번 구매하면: 하루 1000회. 다른 모델은 유료입니다.',
   'ai.openrouterTrain':

@@ -112,7 +112,7 @@ export default {
     'LingoMingo näyttää todennäköisesti osaamasi sanat vihreällä, jotta uudet sanat erottuvat. Valinnainen.',
   'setup.aiTitle': 'Tekoälykäännös',
   'setup.aiHint':
-    'Kun YouTubessa ei ole ihmisten tekemää tekstitystä kielelläsi, tekoälymalli kääntää sen. Se myös selittää sanoja sanaikkunassa. Tarvitset API-avaimen tai paikallisen mallin. Valinnainen.',
+    'Kun YouTubessa ei ole ihmisten tekemää tekstitystä kielelläsi, tekoälymalli kääntää sen. Se myös selittää sanoja sanaikkunassa. Tarvitset API-avaimen tai paikallisen mallin. Google Gemini ja Groq ovat ilmaisia: noudata alla olevia vaiheita ilmaisen avaimen hankkimiseksi. Valinnainen.',
   'setup.readyTitle': 'Valmista',
   'setup.readyHint':
     'Avaa YouTube-video, jossa on tekstitys (kieli: {lang}). LingoMingon tekstityspalkki näkyy videon päällä. Napsauta sanaa nähdäksesi sen merkityksen ja tallentaaksesi sen.',
@@ -209,7 +209,11 @@ export default {
 
   'ai.provider': 'Palveluntarjoaja',
   'ai.optGemini': 'Google Gemini API (ilmaistaso)',
+  'ai.optGroq': 'Groq API (ilmaistaso)',
   'ai.optOpenrouter': 'OpenRouter (ilmaiset mallit)',
+  'ai.groupFree': 'Ilmainen',
+  'ai.groupPaid': 'Maksullinen',
+  'ai.groupLocal': 'Omalla tietokoneellasi (ilmainen)',
   'ai.optOllama': 'Ollama (paikallinen)',
   'ai.optLmstudio': 'LM Studio (paikallinen)',
   'ai.optLocal': 'Muu paikallinen palvelin (llama.cpp, vLLM, ...)',
@@ -225,6 +229,14 @@ export default {
   'ai.geminiKeyHint': 'Tallennetaan vain tähän selaimeen. Hanki ilmainen avain: {link}.',
   'ai.geminiTip': 'Flash-Lite on nopein, ja sillä on suurimmat ilmaisrajat.',
   'ai.keyHint': 'Tallennetaan vain tähän selaimeen. Hanki avain: {link}.',
+  'ai.groqTip': 'Malli 120b kääntää paremmin. Malli 20b on nopeampi.',
+  'ai.freeKeySetup': 'Hanki ilmainen avain (noin 1 minuutti)',
+  'ai.geminiStep1': 'Avaa {link} ja kirjaudu sisään Google-tililläsi.',
+  'ai.groqStep1':
+    'Avaa {link} ja kirjaudu sisään tai luo ilmainen tili. Et tarvitse luottokorttia.',
+  'ai.keyStep2': 'Napsauta ”Create API key” ja kopioi sitten avain.',
+  'ai.keyStep3': 'Liitä avain alla olevaan kenttään ”API-avain”.',
+  'ai.keyStep4': 'Napsauta alareunassa ”{button}” tarkistaaksesi, että se toimii.',
   'ai.openrouterTip':
     '{model} valitsee ilmaisen mallin satunnaisesti. Kaikki ilmaiset mallit: {link}.',
   'ai.fastest': 'Nopein',
@@ -272,7 +284,11 @@ export default {
   'ai.geminiTrain':
     'Ilmaistasolla Google käyttää pyyntöjäsi tuotteidensa parantamiseen, ja Googlen ihmiset voivat lukea niitä. Estä tämä ottamalla laskutus käyttöön Google AI Studiossa. Silloin maksat jokaisesta pyynnöstä.',
   'ai.geminiEu':
-    'EU:ssa (ETA), Sveitsissä ja Isossa-Britanniassa Googlen ehdot sallivat vain maksullisen tason.',
+    'EU:ssa (ETA), Sveitsissä ja Isossa-Britanniassa Googlen ehdot sallivat vain maksullisen tason. Käytä siellä Groqia ilmaiseksi.',
+  'ai.groqFree':
+    'Ilmaistaso: ei kuluja, mutta minuutti- ja päiväkohtaiset rajat. Groq näyttää rajasi Groqin konsolissa. Jos saat virheen 429, odota hetki tai yritä huomenna uudelleen.',
+  'ai.groqTrain':
+    'Oletuksena Groq ei säilytä pyyntöjäsi. Se voi säilyttää lokeja enintään 30 päivää väärinkäytön löytämiseksi. Tiedot tallennetaan Yhdysvalloissa.',
   'ai.openrouterFree':
     'Ilmaiset mallit (nimet, jotka päättyvät ":free") eivät maksa mitään. Rajat: 20 pyyntöä minuutissa ja 50 päivässä. Kun ostat kerran 10 USD:n saldon: 1000 päivässä. Muut mallit ovat maksullisia.',
   'ai.openrouterTrain':
